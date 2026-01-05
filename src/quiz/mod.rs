@@ -1,6 +1,7 @@
 pub mod geography;
 pub mod math;
 pub mod placeholder;
+pub mod vocabulary;
 
 /// Represents a single quiz question
 pub trait Quiz: Send + Sync {
@@ -128,6 +129,18 @@ impl QuizRegistry {
         // Geography
         registry.register("geography", "Country ID", geography::generate_geography_quiz);
         registry.register("geography_capital", "Capital Cities", geography::generate_capital_quiz);
+
+        // Spanish vocabulary
+        registry.register(
+            "spanish_en_to_es",
+            "Spanish (EN→ES)",
+            vocabulary::spanish::generate_spanish_en_to_es_quiz,
+        );
+        registry.register(
+            "spanish_es_to_en",
+            "Spanish (ES→EN)",
+            vocabulary::spanish::generate_spanish_es_to_en_quiz,
+        );
 
         registry
     }
