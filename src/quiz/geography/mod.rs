@@ -1,3 +1,5 @@
+pub mod capital_quiz;
+pub mod capitals;
 pub mod country;
 pub mod map_view;
 pub mod world_data;
@@ -5,6 +7,8 @@ pub mod world_data;
 use crate::quiz::Quiz;
 use std::time::{SystemTime, UNIX_EPOCH};
 use world_data::WORLD_DATA;
+
+pub use capital_quiz::generate_capital_quiz;
 
 /// A geography quiz question - identify the highlighted country
 pub struct GeographyQuiz {
