@@ -585,11 +585,35 @@ impl BrainTrainApp {
         let correct_answer = quiz.correct_answer().to_string();
         let wrong_selections = self.wrong_selections.clone();
 
-        // Extract country code from quiz ID (format: "geography_identify_{code}")
+        // Extract country code and quiz type from quiz ID
+        // Formats: "geography_identify_{code}" or "geography_capital_{code}"
         let quiz_id = quiz.id();
-        let country_code = quiz_id
-            .strip_prefix("geography_identify_")
-            .map(|s| s.to_uppercase());
+        let (country_code, is_capital_quiz) = if let Some(code) =
+            quiz_id.strip_prefix("geography_capital_")
+        {
+            (Some(code.to_uppercase()), true)
+        } else if let Some(code) = quiz_id.strip_prefix("geography_identify_") {
+            (Some(code.to_uppercase()), false)
+        } else {
+            (None, false)
+        };
+
+        // For capital quiz, get country name from world data
+        let question_text = if is_capital_quiz {
+            if let Some(ref code) = country_code {
+                use crate::quiz::geography::world_data::WORLD_DATA;
+                let world = &*WORLD_DATA;
+                if let Some(country) = world.countries.get(code) {
+                    format!("What is the capital of {}?", country.name)
+                } else {
+                    quiz.question().to_string()
+                }
+            } else {
+                quiz.question().to_string()
+            }
+        } else {
+            quiz.question().to_string()
+        };
 
         div()
             .size_full()
@@ -634,7 +658,7 @@ impl BrainTrainApp {
                     .text_color(rgb(0xffffff))
                     .text_center()
                     .py_2()
-                    .child(quiz.question().to_string()),
+                    .child(question_text),
             )
             // 6 options in 2x3 grid
             .child(

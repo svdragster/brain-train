@@ -126,7 +126,8 @@ impl QuizRegistry {
         registry.register("math_division", "Division", math::generate_division_quiz);
 
         // Geography
-        registry.register("geography", "Geography", geography::generate_geography_quiz);
+        registry.register("geography", "Country ID", geography::generate_geography_quiz);
+        registry.register("geography_capital", "Capital Cities", geography::generate_capital_quiz);
 
         registry
     }
